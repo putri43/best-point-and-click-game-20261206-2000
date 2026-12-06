@@ -42,7 +42,7 @@ function stageShot(state, name) {
     clickAt(state, J.cx, J.cy);
     selectInventoryItem(state, 'jar');
     clickAt(state, L.cx, L.cy);
-    advanceSim(state, 0.7);
+    advanceSim(state, 1.0); // lantern igniting, fireflies still streaming in
   } else if (name === 'solved') {
     // The whole chain, to the ending: jar -> lantern -> key -> chest.
     clickAt(state, J.cx, J.cy);
@@ -50,9 +50,9 @@ function stageShot(state, name) {
     clickAt(state, L.cx, L.cy);
     advanceSim(state, 2.0);
     selectInventoryItem(state, 'key');
-    clickAt(state, C.cx + C.w / 2, C.cy + C.h / 2);
+    clickAt(state, C.x + C.w / 2, C.y + C.h / 2);
     state.hovered = 'chest';
-    state.mouseX = C.cx + C.w / 2; state.mouseY = C.cy - 40;
+    state.mouseX = C.x + C.w / 2; state.mouseY = C.y + C.h + 30; // below the chest: clear of its label
     advanceSim(state, 0.5);
   }
   state.frozen = true; // hold this exact frame for the screenshot
@@ -76,7 +76,7 @@ function runPlaytest(state) {
     check('metKeeper', state.metKeeper);
     check('keeperAsksForLight', state.dialogue.indexOf('Light my lantern') !== -1);
     check('lanternStillDark', !state.lanternLit);
-    clickAt(state, C.cx + C.w / 2, C.cy + C.h / 2);
+    clickAt(state, C.x + C.w / 2, C.y + C.h / 2);
     check('chestLockedWithoutKey', !state.chestOpen);
     selectInventoryItem(state, 'jar');
     check('jarSelected', state.selectedItem === 'jar');
@@ -89,7 +89,7 @@ function runPlaytest(state) {
     check('streamFinished', state.streamTime < 0);
     selectInventoryItem(state, 'key');
     check('keySelected', state.selectedItem === 'key');
-    clickAt(state, C.cx + C.w / 2, C.cy + C.h / 2);
+    clickAt(state, C.x + C.w / 2, C.y + C.h / 2);
     check('chestOpen', state.chestOpen);
     check('endingShown', state.ending);
     check('thankYouLine', state.dialogue.indexOf('brought back the light') !== -1);

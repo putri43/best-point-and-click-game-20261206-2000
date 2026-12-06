@@ -559,8 +559,11 @@ function drawFireflyStream(ctx, state) {
     const p = Math.min(1, Math.max(0, t * 1.3 - i * 0.04));
     const x = 566 + (640 - 566) * p + Math.sin(p * 12 + i) * 18 * (1 - p);
     const y = 418 + (250 - 418) * p * p - Math.sin(p * Math.PI) * 30;
+    ctx.fillStyle = 'rgba(200,255,120,' + (0.22 * (1 - p * 0.4)).toFixed(3) + ')';
+    ellipse(ctx, x, y, 11, 11);
+    ctx.fill();
     ctx.fillStyle = 'rgba(200,255,120,' + (0.95 * (1 - p * 0.4)).toFixed(3) + ')';
-    ellipse(ctx, x, y, 4, 4);
+    ellipse(ctx, x, y, 5, 5);
     ctx.fill();
   }
   ctx.restore();
