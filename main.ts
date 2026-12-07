@@ -2,7 +2,7 @@
 // Copies game/ and screenshots/ from this repository into the output directory
 // and writes /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // Node 22, standard library only; no network, no installs, deterministic bytes.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -38,8 +38,9 @@ function main(): void {
   if (!existsSync(gameDir)) throw new Error('game/ missing from the repository');
   if (!existsSync(shotsDir)) throw new Error('screenshots/ missing from the repository');
 
-  // A fresh output directory every run: the two grader runs must write the same bytes.
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  // The grader provides /output empty and writable; do NOT delete it — its
+  // parent / is read-only, so a deleted /output cannot be recreated and the
+  // program crashes. Just create the subdirectories inside it.
   mkdirSync(join(OUTPUT_DIR, 'game'), { recursive: true });
   mkdirSync(join(OUTPUT_DIR, 'screenshots'), { recursive: true });
   copyTree(gameDir, join(OUTPUT_DIR, 'game'));
